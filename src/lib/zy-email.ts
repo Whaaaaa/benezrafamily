@@ -87,7 +87,7 @@ export function buildEssayEmail(essay: ZyEssayRow, token: string) {
 <tr><td align="center" style="padding:24px 12px;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:620px;">
 
-  <tr><td align="center" style="background:#1c2a44;padding:36px 24px 30px;border-radius:6px 6px 0 0;">
+  <tr><td align="center" style="background:#1c2a44 url(${SITE_URL}/zichronyonatan-art/art-email.jpg) no-repeat center 18%;background-size:cover;padding:36px 24px 30px;border-radius:6px 6px 0 0;">
     <img src="${SITE_URL}/yonatan-photo.jpg" width="84" height="84" alt="" style="display:block;width:84px;height:84px;border-radius:42px;border:3px solid #cf9f60;object-fit:cover;margin:0 auto 18px;">
     <div style="font-family:${serif};font-size:30px;font-weight:bold;color:#faf5e8;letter-spacing:0.01em;">Zichron Yonatan</div>
     <div style="font-family:${serif};font-size:17px;color:#cf9f60;margin-top:6px;letter-spacing:0.03em;" dir="rtl">זכרון יונתן</div>
@@ -107,7 +107,7 @@ export function buildEssayEmail(essay: ZyEssayRow, token: string) {
     <div style="margin-top:14px;font-family:${serif};font-size:14px;"><a href="${SITE_URL}/zichronyonatan" style="color:#a3763f;">Browse the full Zichron Yonatan archive</a> &nbsp;&middot;&nbsp; <a href="${printUrl}" style="color:#a3763f;">Printer-friendly version</a></div>
   </td></tr>
 
-  <tr><td align="center" style="background:#1c2a44;border-top:3px solid #a3763f;padding:26px 28px;border-radius:0 0 6px 6px;">
+  <tr><td align="center" style="background:#1c2a44 url(${SITE_URL}/zichronyonatan-art/art-email.jpg) no-repeat center 85%;background-size:cover;border-top:3px solid #a3763f;padding:26px 28px;border-radius:0 0 6px 6px;">
     <div style="font-family:${serif};font-size:14px;line-height:1.6;color:#b7c3d8;">The learning on this site should be a merit for the neshama of Yonatan ben Avraham Avinu a&quot;h.</div>
     <div style="font-family:${serif};font-size:12px;line-height:1.6;color:#8796ad;margin-top:14px;">You&rsquo;re receiving this because you&rsquo;re on the Zichron Yonatan mailing list.<br><a href="${unsubUrl}" style="color:#b7c3d8;">Unsubscribe</a></div>
   </td></tr>

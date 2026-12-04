@@ -38,7 +38,16 @@ body.zy-root { background: #fff; }
   font-size: 12pt; line-height: 1.42;
 }
 
-.zyp-head { text-align: center; margin-bottom: 0.35in; }
+.zyp-head { position: relative; text-align: center; margin-bottom: 0.35in; }
+/* A faint corner of the family's line art behind the heading. */
+.zyp-head::before {
+  content: ""; position: absolute; top: 0; right: 0; width: 2.9in; height: 1.9in; z-index: 0;
+  background: url(/zichronyonatan-art/art-print-corner.png) right top / contain no-repeat;
+  -webkit-mask-image: radial-gradient(ellipse at 85% 15%, #000 25%, transparent 72%);
+  mask-image: radial-gradient(ellipse at 85% 15%, #000 25%, transparent 72%);
+  pointer-events: none;
+}
+.zyp-head > * { position: relative; z-index: 1; }
 .zyp-mark { font-variant: small-caps; letter-spacing: 0.18em; font-size: 10.5pt; color: #444; }
 .zyp-parsha { font-variant: small-caps; letter-spacing: 0.15em; font-size: 12pt; color: #333; margin-top: 0.4in; }
 .zyp-title {
@@ -63,6 +72,10 @@ body.zy-root { background: #fff; }
 .zyp-body em { font-style: italic; }
 
 .zyp-foot { margin-top: 0.5in; text-align: center; font-style: italic; font-size: 10pt; color: #444; break-inside: avoid; }
+.zyp-foot::before {
+  content: ""; display: block; width: 0.55in; height: 0.56in; margin: 0 auto 0.12in;
+  background: url(/zichronyonatan-art/art-print-sun.png) center / contain no-repeat;
+}
 .zyp-foot p { text-align: center; text-indent: 0; margin: 0; }
 
 @page { size: letter; margin: 0.9in 1in; }

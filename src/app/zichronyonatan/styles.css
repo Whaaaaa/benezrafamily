@@ -77,11 +77,26 @@ a {
 /* ---- Hero header (homepage only) ---- */
 
 .zy-site-header {
+  position: relative;
+  overflow: hidden;
   padding: 4rem 1.5rem 3.25rem;
   text-align: center;
   background: linear-gradient(175deg, var(--zy-navy) 0%, var(--zy-navy-deep) 100%);
   color: var(--zy-cream);
 }
+
+/* Hand-drawn line art, a faint texture behind the navy hero and footer. */
+.zy-site-header::before,
+.zy-site-footer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url(/zichronyonatan-art/art-light.webp) center 25% / cover no-repeat;
+  opacity: 0.11;
+  pointer-events: none;
+}
+.zy-site-header > *,
+.zy-site-footer > * { position: relative; }
 
 .zy-flame-mark {
   width: 24px;
@@ -164,6 +179,8 @@ a {
 }
 
 .zy-site-footer {
+  position: relative;
+  overflow: hidden;
   text-align: center;
   padding: 2.25rem 1.5rem 2.5rem;
   color: var(--zy-muted-on-navy);
@@ -171,6 +188,7 @@ a {
   background: var(--zy-navy);
   border-top: 3px solid var(--zy-gold);
 }
+.zy-site-footer::before { background-position: center 85%; opacity: 0.08; }
 
 .zy-header-photo {
   margin: 1.75rem auto 0;
