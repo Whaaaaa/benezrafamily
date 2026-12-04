@@ -15,7 +15,8 @@ export async function renderEssayPdf(printUrl: string): Promise<Buffer> {
   });
   try {
     const page = await browser.newPage();
-    await page.goto(printUrl, { waitUntil: "networkidle0", timeout: 45_000 });
+    const res = await page.goto(printUrl, { waitUntil: "networkidle0", timeout: 45_000 });
+    if (!res || !res.ok()) throw new Error(`Print page returned ${res?.status() ?? "no response"}`);
     await page.evaluate(() => document.fonts.ready);
     const pdf = await page.pdf({ format: "letter", printBackground: true, preferCSSPageSize: true });
     return Buffer.from(pdf);
