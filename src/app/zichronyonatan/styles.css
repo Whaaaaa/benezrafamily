@@ -144,9 +144,13 @@ a {
 /* ---- Compact top bar (inner pages) ---- */
 
 .zy-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
   background: var(--zy-navy);
   color: var(--zy-cream);
   padding: 0.9rem 1.5rem;
+  box-shadow: 0 2px 10px rgba(16, 26, 44, 0.25);
 }
 
 .zy-topbar-inner {
@@ -658,8 +662,12 @@ h1.zy-parsha-h1 {
 }
 
 .zy-hero-nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
   background: var(--zy-navy);
-  padding: 0.85rem 1.5rem 0;
+  padding: 0.85rem 1.5rem 0.55rem;
+  box-shadow: 0 2px 10px rgba(16, 26, 44, 0.25);
 }
 
 .zy-hero-nav .zy-nav {
@@ -669,7 +677,7 @@ h1.zy-parsha-h1 {
 }
 
 .zy-hero-nav + .zy-site-header {
-  padding-top: 0.75rem;
+  padding-top: 0.5rem;
 }
 
 /* ---- Rich essay bodies (uploaded Divrei Torah) ---- */
