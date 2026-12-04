@@ -89,6 +89,15 @@ export default async function ParshaPage({
             <div className="zy-essay-meta">
               {e.date}
               {displayAuthor(e.author) ? ` · ${displayAuthor(e.author)}` : ""}
+              {" · "}
+              <a
+                href={`/zichronyonatan/print/${encodeURIComponent(e.id)}`}
+                target="_blank"
+                rel="noopener"
+                className="zy-print-link"
+              >
+                Print
+              </a>
             </div>
             {e.html ? (
               // Uploaded or edited on the site; sanitized against a strict

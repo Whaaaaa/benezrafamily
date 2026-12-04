@@ -1593,3 +1593,6 @@ a.zy-list-main:hover {
 .zy-manage-title.zy-link-button:hover {
   text-decoration: underline;
 }
+
+.zy-print-link { color: var(--zy-gold); text-decoration: underline; text-underline-offset: 2px; }
+.zy-print-link:hover { color: var(--zy-navy); }
