@@ -85,14 +85,17 @@ a {
   color: var(--zy-cream);
 }
 
-/* Hand-drawn line art, a faint texture behind the navy hero and footer. */
+/* Hand-drawn line art, a faint texture behind the navy hero and footer. It is
+   shown at its own size (not stretched to fill) and faded at the sides. */
 .zy-site-header::before,
 .zy-site-footer::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: url(/zichronyonatan-art/art-light.webp) center 25% / cover no-repeat;
-  opacity: 0.11;
+  background: url(/zichronyonatan-art/art-light.webp) center 78% / 798px auto no-repeat;
+  opacity: 0.085;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 22%, #000 78%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 22%, #000 78%, transparent);
   pointer-events: none;
 }
 .zy-site-header > *,
@@ -188,7 +191,7 @@ a {
   background: var(--zy-navy);
   border-top: 3px solid var(--zy-gold);
 }
-.zy-site-footer::before { background-position: center 85%; opacity: 0.08; }
+.zy-site-footer::before { background-position: center 62%; opacity: 0.06; }
 
 .zy-header-photo {
   margin: 1.75rem auto 0;
@@ -422,14 +425,29 @@ details[open] > .zy-book-heading::after {
 }
 
 .zy-essay {
+  position: relative;
   margin-bottom: 3.25rem;
-  padding-bottom: 2.75rem;
-  border-bottom: 1px solid var(--zy-border);
+  padding-bottom: 4rem;
   scroll-margin-top: 1.5rem;
 }
 
+/* The sun from the family's artwork marks the break between essays. */
+.zy-essay::after {
+  content: "";
+  position: absolute;
+  bottom: 0.4rem;
+  left: 50%;
+  width: 38px;
+  height: 38px;
+  transform: translateX(-50%);
+  background: url(/zichronyonatan-art/sun-navy.png) center / contain no-repeat;
+  opacity: 0.55;
+}
+
+.zy-essay:last-child::after { display: none; }
+
 .zy-essay:last-child {
-  border-bottom: none;
+  padding-bottom: 0;
   margin-bottom: 0;
 }
 
@@ -685,8 +703,10 @@ h1.zy-parsha-h1 {
 
 .zy-essay-body hr {
   border: none;
-  border-top: 1px solid var(--zy-border);
+  height: 30px;
   margin: 1.8rem 0;
+  background: url(/zichronyonatan-art/sun-navy.png) center / contain no-repeat;
+  opacity: 0.55;
 }
 
 .zy-essay-body [dir="rtl"] {
@@ -1612,5 +1632,7 @@ a.zy-list-main:hover {
   text-decoration: underline;
 }
 
+.zy-featured-list .zy-print-link { font-weight: 400; font-size: 0.88rem; color: var(--zy-gold); text-decoration: underline; text-underline-offset: 2px; }
+.zy-featured-list .zy-print-link:hover { color: var(--zy-navy); }
 .zy-print-link { color: var(--zy-gold); text-decoration: underline; text-underline-offset: 2px; }
 .zy-print-link:hover { color: var(--zy-navy); }

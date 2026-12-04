@@ -87,7 +87,7 @@ export function buildEssayEmail(essay: ZyEssayRow, token: string) {
 <tr><td align="center" style="padding:24px 12px;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:620px;">
 
-  <tr><td align="center" style="background:#1c2a44 url(${SITE_URL}/zichronyonatan-art/art-email.jpg) no-repeat center 18%;background-size:cover;padding:36px 24px 30px;border-radius:6px 6px 0 0;">
+  <tr><td align="center" style="background:#1c2a44 url(${SITE_URL}/zichronyonatan-art/art-email.jpg) no-repeat center 80%;background-size:100% auto;padding:36px 24px 30px;border-radius:6px 6px 0 0;">
     <img src="${SITE_URL}/yonatan-photo.jpg" width="84" height="84" alt="" style="display:block;width:84px;height:84px;border-radius:42px;border:3px solid #cf9f60;object-fit:cover;margin:0 auto 18px;">
     <div style="font-family:${serif};font-size:30px;font-weight:bold;color:#faf5e8;letter-spacing:0.01em;">Zichron Yonatan</div>
     <div style="font-family:${serif};font-size:17px;color:#cf9f60;margin-top:6px;letter-spacing:0.03em;" dir="rtl">זכרון יונתן</div>
@@ -96,7 +96,8 @@ export function buildEssayEmail(essay: ZyEssayRow, token: string) {
   <tr><td style="background:#fffdf8;padding:32px 36px 12px;border-left:1px solid #e6dfcf;border-right:1px solid #e6dfcf;">
     <div style="font-family:${serif};font-size:12px;font-weight:bold;letter-spacing:0.08em;text-transform:uppercase;color:#6f7d5c;margin-bottom:6px;">This week&rsquo;s parsha &middot; ${esc(parsha)}</div>
     <h1 style="margin:0 0 8px;font-family:${serif};font-size:26px;line-height:1.3;font-weight:bold;color:#1c2a44;">${esc(essay.title)}</h1>
-    <div style="font-family:${serif};font-size:13px;letter-spacing:0.05em;text-transform:uppercase;color:#6c6252;padding-bottom:20px;margin-bottom:24px;border-bottom:1px solid #e6dfcf;">${esc(meta)}</div>
+    <div style="font-family:${serif};font-size:13px;letter-spacing:0.05em;text-transform:uppercase;color:#6c6252;">${esc(meta)}</div>
+    <div style="text-align:center;padding:16px 0 22px;"><img src="${SITE_URL}/zichronyonatan-art/sun-email.png" width="30" height="30" alt="" style="display:inline-block;width:30px;height:30px;border:0;"></div>
     ${emailifyHtml(essay.body_html)}
   </td></tr>
 
@@ -107,7 +108,7 @@ export function buildEssayEmail(essay: ZyEssayRow, token: string) {
     <div style="margin-top:14px;font-family:${serif};font-size:14px;"><a href="${SITE_URL}/zichronyonatan" style="color:#a3763f;">Browse the full Zichron Yonatan archive</a> &nbsp;&middot;&nbsp; <a href="${printUrl}" style="color:#a3763f;">Printer-friendly version</a></div>
   </td></tr>
 
-  <tr><td align="center" style="background:#1c2a44 url(${SITE_URL}/zichronyonatan-art/art-email.jpg) no-repeat center 85%;background-size:cover;border-top:3px solid #a3763f;padding:26px 28px;border-radius:0 0 6px 6px;">
+  <tr><td align="center" style="background:#1c2a44 url(${SITE_URL}/zichronyonatan-art/art-email.jpg) no-repeat center 60%;background-size:100% auto;border-top:3px solid #a3763f;padding:26px 28px;border-radius:0 0 6px 6px;">
     <div style="font-family:${serif};font-size:14px;line-height:1.6;color:#b7c3d8;">The learning on this site should be a merit for the neshama of Yonatan ben Avraham Avinu a&quot;h.</div>
     <div style="font-family:${serif};font-size:12px;line-height:1.6;color:#8796ad;margin-top:14px;">You&rsquo;re receiving this because you&rsquo;re on the Zichron Yonatan mailing list.<br><a href="${unsubUrl}" style="color:#b7c3d8;">Unsubscribe</a></div>
   </td></tr>

@@ -69,6 +69,15 @@ export default async function ZichryonYonatanHome() {
                   </Link>
                   {e.year ? <span> &middot; {e.year}</span> : null}
                   {displayAuthor(e.author) ? <span> &middot; {displayAuthor(e.author)}</span> : null}
+                  <span> &middot; </span>
+                  <a
+                    href={`/zichronyonatan/print/${encodeURIComponent(e.id)}`}
+                    target="_blank"
+                    rel="noopener"
+                    className="zy-print-link"
+                  >
+                    Print
+                  </a>
                 </li>
               ))}
             </ul>
