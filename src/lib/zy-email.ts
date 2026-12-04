@@ -3,6 +3,7 @@ import sql, { initZyDb } from "@/lib/db";
 import { getCurrentParshaSlug } from "@/lib/current-parsha";
 import { getArchiveParshiot, formatEssayDate } from "@/lib/content-zichronyonatan";
 import { emailifyHtml, htmlToText } from "@/lib/zy-html";
+import { pdfFilename, renderEssayPdf } from "@/lib/zy-pdf";
 import { essayToEmailRow, getRepublishPick, markRepublishSent } from "@/lib/zy-republish";
 
 export const SITE_URL = (process.env.SITE_URL || "https://benezrafamily.vercel.app").replace(/\/$/, "");
@@ -67,6 +68,7 @@ export function buildEssayEmail(essay: ZyEssayRow, token: string) {
   const parsha = parshaName(essay.parsha_slug);
   const essayUrl = `${SITE_URL}/zichronyonatan/parsha/${essay.parsha_slug}`;
   const unsubUrl = unsubscribeUrl(token);
+  const printUrl = `${SITE_URL}/zichronyonatan/print/${encodeURIComponent(essay.id)}`;
   const date = essay.date_label ?? formatEssayDate(new Date(essay.created_at));
   const meta = [date, essay.author].filter(Boolean).join(" · ");
   const serif = "Georgia, 'Times New Roman', serif";
@@ -102,7 +104,7 @@ export function buildEssayEmail(essay: ZyEssayRow, token: string) {
     <table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="background:#1c2a44;border-radius:4px;">
       <a href="${essayUrl}" style="display:inline-block;padding:12px 26px;font-family:${serif};font-size:15px;font-weight:bold;color:#faf5e8;text-decoration:none;">Read more Divrei Torah on ${esc(parsha)} &rarr;</a>
     </td></tr></table>
-    <div style="margin-top:14px;font-family:${serif};font-size:14px;"><a href="${SITE_URL}/zichronyonatan" style="color:#a3763f;">Browse the full Zichron Yonatan archive</a></div>
+    <div style="margin-top:14px;font-family:${serif};font-size:14px;"><a href="${SITE_URL}/zichronyonatan" style="color:#a3763f;">Browse the full Zichron Yonatan archive</a> &nbsp;&middot;&nbsp; <a href="${printUrl}" style="color:#a3763f;">Printer-friendly version</a></div>
   </td></tr>
 
   <tr><td align="center" style="background:#1c2a44;border-top:3px solid #a3763f;padding:26px 28px;border-radius:0 0 6px 6px;">
@@ -124,6 +126,7 @@ export function buildEssayEmail(essay: ZyEssayRow, token: string) {
     "",
     htmlToText(essay.body_html),
     "",
+    `Printer-friendly version: ${printUrl}`,
     `Read more on the site: ${essayUrl}`,
     "",
     "The learning on this site should be a merit for the neshama of Yonatan ben Avraham Avinu a\"h.",
@@ -150,6 +153,15 @@ export async function sendEssay(
   const t = transport();
   let sent = 0;
   const failed: string[] = [];
+  // The printer-friendly PDF is made once and attached to every message. If it
+  // can't be made, the email still goes out (it has the printer-friendly link).
+  let attachments: { filename: string; content: Buffer; contentType: string }[] = [];
+  try {
+    const content = await renderEssayPdf(`${SITE_URL}/zichronyonatan/print/${encodeURIComponent(essay.id)}?auto=0`);
+    attachments = [{ filename: pdfFilename(essay.title), content, contentType: "application/pdf" }];
+  } catch (err) {
+    console.error("zy pdf failed; sending without attachment", err);
+  }
   try {
     // One message per subscriber so nobody sees the list and each gets a
     // personal unsubscribe link.
@@ -160,6 +172,7 @@ export async function sendEssay(
           from: fromAddress(),
           to: r.name ? `"${r.name.replace(/"/g, "")}" <${r.email}>` : r.email,
           ...msg,
+          attachments,
         });
         sent++;
       } catch (err) {
