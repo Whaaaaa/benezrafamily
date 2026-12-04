@@ -92,7 +92,9 @@ a {
   content: "";
   position: absolute;
   inset: -50%;
-  background: url(/zichronyonatan-art/art-light.webp) 50% 100% / 1040px no-repeat;
+  /* Fixed to the window, so the art stays still while the page scrolls over it.
+     (iOS Safari ignores fixed backgrounds; there it simply scrolls with the page.) */
+  background: url(/zichronyonatan-art/art-light.webp) 50% -761px / 1040px no-repeat fixed;
   opacity: 0.085;
   -webkit-mask-image: linear-gradient(90deg, #0000, #000 22% 78%, #0000);
   mask-image: linear-gradient(90deg, #0000, #000 22% 78%, #0000);
@@ -192,7 +194,7 @@ a {
   background: var(--zy-navy);
   border-top: 3px solid var(--zy-gold);
 }
-.zy-site-footer::before { opacity: 0.06; }
+.zy-site-footer::before { opacity: 0.06; background-position: 50% 100%; }
 
 .zy-header-photo {
   margin: 1.1rem auto 0;
