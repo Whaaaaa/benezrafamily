@@ -67,7 +67,6 @@ export function buildEssayEmail(essay: ZyEssayRow, token: string) {
   const parsha = parshaName(essay.parsha_slug);
   const essayUrl = `${SITE_URL}/zichronyonatan/parsha/${essay.parsha_slug}`;
   const unsubUrl = unsubscribeUrl(token);
-  const printUrl = `${SITE_URL}/zichronyonatan/print/${encodeURIComponent(essay.id)}`;
   const date = essay.date_label ?? formatEssayDate(new Date(essay.created_at));
   const meta = [date, essay.author].filter(Boolean).join(" · ");
   const serif = "Georgia, 'Times New Roman', serif";
@@ -103,7 +102,7 @@ export function buildEssayEmail(essay: ZyEssayRow, token: string) {
     <table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="background:#1c2a44;border-radius:4px;">
       <a href="${essayUrl}" style="display:inline-block;padding:12px 26px;font-family:${serif};font-size:15px;font-weight:bold;color:#faf5e8;text-decoration:none;">Read more Divrei Torah on ${esc(parsha)} &rarr;</a>
     </td></tr></table>
-    <div style="margin-top:14px;font-family:${serif};font-size:14px;"><a href="${SITE_URL}/zichronyonatan" style="color:#a3763f;">Browse the full Zichron Yonatan archive</a> &nbsp;&middot;&nbsp; <a href="${printUrl}" style="color:#a3763f;">Printer-friendly version</a></div>
+    <div style="margin-top:14px;font-family:${serif};font-size:14px;"><a href="${SITE_URL}/zichronyonatan" style="color:#a3763f;">Browse the full Zichron Yonatan archive</a></div>
   </td></tr>
 
   <tr><td align="center" style="background:#1c2a44;border-top:3px solid #a3763f;padding:26px 28px;border-radius:0 0 6px 6px;">
@@ -125,7 +124,6 @@ export function buildEssayEmail(essay: ZyEssayRow, token: string) {
     "",
     htmlToText(essay.body_html),
     "",
-    `Printer-friendly version: ${printUrl}`,
     `Read more on the site: ${essayUrl}`,
     "",
     "The learning on this site should be a merit for the neshama of Yonatan ben Avraham Avinu a\"h.",
