@@ -1,5 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
-import { checkZyPassword, createZySession, ZY_COOKIE } from "@/lib/zy-auth";
+import { checkZyPassword, createZySession, isZyAuthed, ZY_COOKIE } from "@/lib/zy-auth";
+
+// Whether this browser is signed in, so the public pages (which are cached)
+// can show the admin links only to people who are.
+export async function GET() {
+  return NextResponse.json({ authed: await isZyAuthed() }, { headers: { "Cache-Control": "no-store" } });
+}
 
 export async function POST(request: NextRequest) {
   const { password } = await request.json().catch(() => ({}));

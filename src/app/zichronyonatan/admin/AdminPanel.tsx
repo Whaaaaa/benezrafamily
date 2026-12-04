@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { announceZyAuth } from "../useZyAuthed";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useStoredValue } from "../useStoredValue";
@@ -151,6 +152,7 @@ export default function AdminPanel({ emailReady, next, subscribers, essays, log 
 
   async function signOut() {
     await fetch("/api/zichronyonatan/auth", { method: "DELETE" });
+    announceZyAuth(false);
     router.refresh();
   }
 

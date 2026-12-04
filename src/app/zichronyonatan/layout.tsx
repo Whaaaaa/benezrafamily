@@ -1,4 +1,5 @@
 import "./styles.css";
+import FooterLogin from "./FooterLogin";
 
 export const metadata = {
   title: "Zichron Yonatan | A Family Torah Archive",
@@ -23,6 +24,7 @@ export default function ZichronYonatanLayout({
             The learning on this site should be a merit for the neshama of
             Yonatan ben Avraham Avinu a&quot;h.
           </p>
+          <FooterLogin />
         </footer>
       </body>
     </html>
