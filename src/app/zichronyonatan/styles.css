@@ -1657,3 +1657,7 @@ a.zy-list-main:hover {
 .zy-featured-list .zy-print-link:hover { color: var(--zy-navy); }
 .zy-print-link { color: var(--zy-gold); text-decoration: underline; text-underline-offset: 2px; }
 .zy-print-link:hover { color: var(--zy-navy); }
+
+.zy-footer-login { margin: 0.9rem 0 0; font-size: 0.8rem; }
+.zy-footer-login a { color: var(--zy-muted-on-navy); text-decoration: underline; text-underline-offset: 2px; opacity: 0.75; }
+.zy-footer-login a:hover { opacity: 1; }

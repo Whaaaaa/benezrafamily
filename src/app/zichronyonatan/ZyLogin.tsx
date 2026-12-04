@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { announceZyAuth } from "./useZyAuthed";
 
 export default function ZyLogin({ heading }: { heading: string }) {
   const router = useRouter();
@@ -19,6 +20,7 @@ export default function ZyLogin({ heading }: { heading: string }) {
       body: JSON.stringify({ password }),
     });
     if (res.ok) {
+      announceZyAuth(true);
       router.refresh();
     } else {
       const data = await res.json().catch(() => ({}));
