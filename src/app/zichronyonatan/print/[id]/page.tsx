@@ -26,7 +26,7 @@ export default async function PrintEssayPage({ params }: { params: Promise<{ id:
           <div className="zyp-parsha">{essay.parsha}</div>
           <h1 className="zyp-title">{essay.title}</h1>
           {byline && <p className="zyp-byline">{byline}</p>}
-          <div className="zyp-rule" aria-hidden="true">❦</div>
+          <div className="zyp-rule" aria-hidden="true" />
         </header>
         {essay.html ? (
           // Sanitized against a strict allowlist when it was saved.
