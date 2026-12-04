@@ -148,19 +148,21 @@ export function buildEssayEmail(essay: ZyEssayRow, token: string) {
 export async function sendEssay(
   essay: ZyEssayRow,
   recipients: Subscriber[]
-): Promise<{ sent: number; failed: string[] }> {
+): Promise<{ sent: number; failed: string[]; pdfError?: string }> {
   if (!emailConfigured()) throw new Error("Email is not configured (SMTP_USER / SMTP_PASS)");
   const t = transport();
   let sent = 0;
   const failed: string[] = [];
   // The printer-friendly PDF is made once and attached to every message. If it
   // can't be made, the email still goes out (it has the printer-friendly link).
+  let pdfError: string | undefined;
   let attachments: { filename: string; content: Buffer; contentType: string }[] = [];
   try {
     const content = await renderEssayPdf(`${SITE_URL}/zichronyonatan/print/${encodeURIComponent(essay.id)}?auto=0`);
     attachments = [{ filename: pdfFilename(essay.title), content, contentType: "application/pdf" }];
   } catch (err) {
     console.error("zy pdf failed; sending without attachment", err);
+    pdfError = (err as Error).message;
   }
   try {
     // One message per subscriber so nobody sees the list and each gets a
@@ -183,7 +185,7 @@ export async function sendEssay(
   } finally {
     t.close();
   }
-  return { sent, failed };
+  return { sent, failed, pdfError };
 }
 
 export type LogKind = "scheduled" | "manual" | "test" | "skipped" | "cancelled";

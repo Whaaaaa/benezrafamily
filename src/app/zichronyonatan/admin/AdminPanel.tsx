@@ -91,7 +91,13 @@ export default function AdminPanel({ emailReady, next, subscribers, essays, log 
       mode: "test",
       testEmail,
     });
-    if (data) setNotice({ kind: "ok", text: `Test of “${essay.title}” sent to ${testEmail}.` });
+    if (data) {
+      setNotice(
+        data.pdfError
+          ? { kind: "error", text: `Test of “${essay.title}” sent to ${testEmail}, but the PDF could not be attached: ${data.pdfError}` }
+          : { kind: "ok", text: `Test of “${essay.title}” sent to ${testEmail}, with the PDF attached.` }
+      );
+    }
   }
 
   async function sendList(essay: EssayInfo) {
