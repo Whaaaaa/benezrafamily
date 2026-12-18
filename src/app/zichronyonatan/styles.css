@@ -577,27 +577,8 @@ details[open] > .zy-book-heading::after {
   color: var(--zy-muted);
 }
 
-/* Phones get a single picker instead of the card list. */
-.zy-entry-select {
+.zy-entries-hint {
   display: none;
-}
-
-.zy-entry-select-label {
-  display: block;
-  font-size: 0.78rem;
-  color: var(--zy-muted);
-  margin-bottom: 0.3rem;
-}
-
-.zy-entry-select select {
-  width: 100%;
-  font: inherit;
-  font-size: 1rem;
-  padding: 0.6rem 0.75rem;
-  color: var(--zy-navy);
-  background: var(--zy-card);
-  border: 1px solid var(--zy-gold);
-  border-radius: 6px;
 }
 
 .zy-essay.zy-essay-single {
@@ -1249,12 +1230,41 @@ a.zy-list-main:hover {
     grid-template-columns: 1fr;
   }
 
+  /* Phones: the entry cards become one sideways-swiping row. */
   .zy-entries-list {
+    display: flex;
+    gap: 0.6rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 1.25rem;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    /* Run edge to edge, so a card peeking in on the right says "more". */
+    margin-inline: -1.25rem;
+    padding: 0.15rem 1.25rem 0.35rem;
+  }
+
+  .zy-entries-list::-webkit-scrollbar {
     display: none;
   }
 
-  .zy-entry-select {
+  .zy-entries-list li {
+    flex: 0 0 72%;
+    scroll-snap-align: start;
+  }
+
+  .zy-entry {
+    padding: 0.7rem 0.9rem;
+  }
+
+  .zy-entries-hint {
     display: block;
+    margin: 0.4rem 0 0;
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--zy-muted);
+    letter-spacing: 0.04em;
   }
 
   .zy-entries {
