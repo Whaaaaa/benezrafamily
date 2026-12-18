@@ -316,13 +316,6 @@ details[open] > .zy-book-heading::after {
   content: "\2212";
 }
 
-.zy-book-heading .zy-book-index {
-  font-size: 0.85rem;
-  color: var(--zy-sage);
-  font-family: "Source Serif 4", serif;
-  font-weight: 600;
-}
-
 .zy-parsha-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
@@ -410,6 +403,76 @@ details[open] > .zy-book-heading::after {
 
 .zy-card-essays li span {
   font-size: 0.75rem;
+}
+
+.zy-book-heading .zy-book-index {
+  font-size: 0.85rem;
+  color: var(--zy-sage);
+  font-family: "Source Serif 4", serif;
+  font-weight: 600;
+}
+
+/* Parsha cards with essays fold open to list their titles. */
+.zy-parsha-grid {
+  align-items: start;
+}
+
+.zy-parsha-summary {
+  list-style: none;
+  cursor: pointer;
+  position: relative;
+  padding-right: 1.5rem;
+}
+
+.zy-parsha-summary::-webkit-details-marker {
+  display: none;
+}
+
+.zy-parsha-summary::after {
+  content: "";
+  position: absolute;
+  top: 0.35rem;
+  right: 0.1rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-right: 2px solid var(--zy-sage);
+  border-bottom: 2px solid var(--zy-sage);
+  transform: rotate(45deg);
+  transition: transform 0.15s ease;
+}
+
+.zy-parsha-expand[open] > .zy-parsha-summary::after {
+  transform: translateY(0.2rem) rotate(-135deg);
+}
+
+.zy-parsha-summary > span {
+  display: block;
+  line-height: 1.4;
+}
+
+.zy-parsha-summary h3 {
+  margin-bottom: 0.2rem;
+}
+
+.zy-parsha-expand[open] {
+  border-color: var(--zy-gold);
+}
+
+.zy-parsha-expand:hover {
+  transform: none;
+}
+
+.zy-parsha-open {
+  display: inline-block;
+  margin-top: 0.5rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--zy-gold);
+  text-decoration: none;
+}
+
+.zy-parsha-open:hover {
+  text-decoration: underline;
 }
 
 .zy-parsha-card.zy-is-placeholder {
@@ -1228,6 +1291,11 @@ a.zy-list-main:hover {
 
   .zy-parsha-grid {
     grid-template-columns: 1fr;
+    gap: 0.55rem;
+  }
+
+  .zy-parsha-card {
+    padding: 0.8rem 1rem;
   }
 
   /* Phones: the entry cards become one sideways-swiping row. */
