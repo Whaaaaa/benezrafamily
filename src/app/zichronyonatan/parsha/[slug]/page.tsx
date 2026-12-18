@@ -9,7 +9,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import TopBar from "../../TopBar";
 import LegacyHashRedirect from "./LegacyHashRedirect";
-import EntrySelect from "./EntrySelect";
+import ActiveEntryInView from "./ActiveEntryInView";
 
 // Uploads revalidate their parsha page immediately; this is a fallback.
 export const revalidate = 3600;
@@ -96,13 +96,6 @@ export default async function ParshaPage({
                 </Link>
               </div>
             </div>
-            <EntrySelect
-              current={index}
-              entries={verified.map((e) => ({
-                href: essayHref(e.slug),
-                label: `${e.title} — ${byline(e.author, e.year)}`,
-              }))}
-            />
             <ol className="zy-entries-list">
               {verified.map((e, i) => {
                 const active = i === index;
@@ -121,6 +114,10 @@ export default async function ParshaPage({
                 );
               })}
             </ol>
+            <p className="zy-entries-hint" aria-hidden="true">
+              &larr; Swipe for more &rarr;
+            </p>
+            {current && <ActiveEntryInView active={current.slug} />}
           </nav>
         )}
 
