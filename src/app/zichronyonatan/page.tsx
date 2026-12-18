@@ -88,10 +88,9 @@ export default async function ZichryonYonatanHome() {
         )}
 
         <ArchiveSearch items={searchItems}>
-        {books.map((b, bi) => (
+        {books.map((b) => (
           <details className="zy-book-section" key={b.book}>
             <summary className="zy-book-heading">
-              <span className="zy-book-index">{String(bi + 1).padStart(2, "0")}</span>
               {b.book}
             </summary>
             <div className="zy-parsha-grid">
@@ -101,34 +100,47 @@ export default async function ZichryonYonatanHome() {
                     ? `${p.years[0]}–${p.years[p.years.length - 1]}`
                     : p.years[0];
                 const parshaEssays = essaysByParsha.get(p.slug) ?? [];
+                const summary = p.hasVerified ? (
+                  <span>
+                    {p.count} essay{p.count === 1 ? "" : "s"}
+                    {yearRange ? ` · ${yearRange}` : ""}
+                    {p.authors.length ? ` · ${p.authors.join(", ")}` : ""}
+                  </span>
+                ) : (
+                  <span className="zy-placeholder-tag">None yet</span>
+                );
+                if (parshaEssays.length === 0) {
+                  return (
+                    <div
+                      key={p.slug}
+                      className={"zy-parsha-card" + (!p.hasVerified ? " zy-is-placeholder" : "")}
+                    >
+                      <Link href={`/zichronyonatan/parsha/${p.slug}`} className="zy-parsha-card-link">
+                        <h3>{p.parsha}</h3>
+                        {summary}
+                      </Link>
+                    </div>
+                  );
+                }
+                // Collapsed to the name and a count; tap to list the titles.
                 return (
-                  <div
-                    key={p.slug}
-                    className={"zy-parsha-card" + (!p.hasVerified ? " zy-is-placeholder" : "")}
-                  >
-                    <Link href={`/zichronyonatan/parsha/${p.slug}`} className="zy-parsha-card-link">
+                  <details key={p.slug} className="zy-parsha-card zy-parsha-expand">
+                    <summary className="zy-parsha-summary">
                       <h3>{p.parsha}</h3>
-                      {p.hasVerified ? (
-                        <span>
-                          {p.count} essay{p.count === 1 ? "" : "s"}
-                          {yearRange ? ` · ${yearRange}` : ""}
-                          {p.authors.length ? ` · ${p.authors.join(", ")}` : ""}
-                        </span>
-                      ) : (
-                        <span className="zy-placeholder-tag">None yet</span>
-                      )}
+                      {summary}
+                    </summary>
+                    <ul className="zy-card-essays" aria-label={`Divrei Torah on ${p.parsha}`}>
+                      {parshaEssays.map((e) => (
+                        <li key={e.slug}>
+                          <Link href={`/zichronyonatan/parsha/${p.slug}?e=${encodeURIComponent(e.slug)}`}>{e.title}</Link>
+                          <span>{[e.year, e.author].filter(Boolean).join(" · ")}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <Link href={`/zichronyonatan/parsha/${p.slug}`} className="zy-parsha-open">
+                      Open {p.parsha} &rarr;
                     </Link>
-                    {parshaEssays.length > 0 && (
-                      <ul className="zy-card-essays" aria-label={`Divrei Torah on ${p.parsha}`}>
-                        {parshaEssays.map((e) => (
-                          <li key={e.slug}>
-                            <Link href={`/zichronyonatan/parsha/${p.slug}?e=${encodeURIComponent(e.slug)}`}>{e.title}</Link>
-                            <span>{[e.year, e.author].filter(Boolean).join(" · ")}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                  </div>
+                  </details>
                 );
               })}
             </div>
