@@ -498,39 +498,167 @@ details[open] > .zy-book-heading::after {
   letter-spacing: 0.05em;
 }
 
-.zy-parsha-controls {
+/* ---- Parsha page: one essay at a time ---- */
+
+.zy-entries {
+  margin: 1.75rem 0 2.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--zy-border);
+}
+
+.zy-entries-head {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: 0.75rem 1.5rem;
-  margin-bottom: 2.5rem;
-  padding-bottom: 1.25rem;
-  border-bottom: 1px solid var(--zy-border);
+  gap: 0.4rem 1.5rem;
+  margin-bottom: 0.75rem;
 }
 
-.zy-jump-nav {
+.zy-entries-count {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--zy-sage);
+}
+
+.zy-entries-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 0.5rem;
+}
+
+.zy-entry {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem 0.9rem;
-  font-size: 0.85rem;
-}
-
-.zy-jump-nav-label {
-  color: var(--zy-muted);
-  font-weight: 600;
-}
-
-.zy-jump-nav a {
-  color: var(--zy-navy);
+  flex-direction: column;
+  gap: 0.15rem;
+  height: 100%;
+  padding: 0.6rem 0.85rem;
+  border: 1px solid var(--zy-border);
+  border-left: 3px solid transparent;
+  border-radius: 6px;
+  background: var(--zy-card);
+  color: var(--zy-ink);
   text-decoration: none;
-  font-weight: 600;
-  white-space: nowrap;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
-.zy-jump-nav a:hover {
+.zy-entry:hover {
+  border-color: var(--zy-navy);
+  box-shadow: 0 3px 10px rgba(28, 42, 68, 0.08);
+}
+
+.zy-entry-active,
+.zy-entry-active:hover {
+  border-color: var(--zy-gold);
+  border-left-color: var(--zy-gold);
+  background: #fff8ea;
+  box-shadow: none;
+}
+
+.zy-entry-title {
+  font-family: "Fraunces", serif;
+  font-weight: 500;
+  font-size: 0.98rem;
+  line-height: 1.3;
+  color: var(--zy-navy);
+}
+
+.zy-entry-active .zy-entry-title {
+  font-weight: 600;
+}
+
+.zy-entry-meta {
+  font-size: 0.78rem;
+  color: var(--zy-muted);
+}
+
+/* Phones get a single picker instead of the card list. */
+.zy-entry-select {
+  display: none;
+}
+
+.zy-entry-select-label {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--zy-muted);
+  margin-bottom: 0.3rem;
+}
+
+.zy-entry-select select {
+  width: 100%;
+  font: inherit;
+  font-size: 1rem;
+  padding: 0.6rem 0.75rem;
+  color: var(--zy-navy);
+  background: var(--zy-card);
+  border: 1px solid var(--zy-gold);
+  border-radius: 6px;
+}
+
+.zy-essay.zy-essay-single {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  scroll-margin-top: 5.5rem;
+}
+
+.zy-essay.zy-essay-single::after {
+  display: none;
+}
+
+.zy-pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--zy-border);
+}
+
+.zy-pager-link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--zy-border);
+  border-radius: 6px;
+  background: var(--zy-card);
+  color: var(--zy-ink);
+  text-decoration: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.zy-pager-link:hover {
+  border-color: var(--zy-navy);
+  box-shadow: 0 3px 10px rgba(28, 42, 68, 0.08);
+}
+
+.zy-pager-next {
+  text-align: right;
+}
+
+.zy-pager-dir {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
   color: var(--zy-gold);
-  text-decoration: underline;
+}
+
+.zy-pager-title {
+  font-family: "Fraunces", serif;
+  font-size: 1rem;
+  color: var(--zy-navy);
+  line-height: 1.3;
+}
+
+.zy-pager-meta {
+  font-size: 0.78rem;
+  color: var(--zy-muted);
 }
 
 .zy-sort-toggle {
@@ -1121,12 +1249,27 @@ a.zy-list-main:hover {
     grid-template-columns: 1fr;
   }
 
-  .zy-parsha-controls {
-    flex-direction: column;
-    align-items: flex-start;
+  .zy-entries-list {
+    display: none;
   }
 
-  .zy-jump-nav a,
+  .zy-entry-select {
+    display: block;
+  }
+
+  .zy-entries {
+    margin: 1.25rem 0 1.75rem;
+    padding-bottom: 1.25rem;
+  }
+
+  .zy-pager {
+    grid-template-columns: 1fr;
+  }
+
+  .zy-pager-next {
+    text-align: left;
+  }
+
   .zy-sort-toggle a {
     padding: 0.2rem 0;
     display: inline-block;

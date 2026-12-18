@@ -66,7 +66,9 @@ export function unsubscribeUrl(token: string) {
 
 export function buildEssayEmail(essay: ZyEssayRow, token: string) {
   const parsha = parshaName(essay.parsha_slug);
-  const essayUrl = `${SITE_URL}/zichronyonatan/parsha/${essay.parsha_slug}`;
+  // Archive essays are picked by file name, uploads by id (see toEssay).
+  const essaySlug = essay.id.startsWith("a~") ? essay.id.split("~").pop()! : essay.id;
+  const essayUrl = `${SITE_URL}/zichronyonatan/parsha/${essay.parsha_slug}?e=${encodeURIComponent(essaySlug)}`;
   const unsubUrl = unsubscribeUrl(token);
   const printUrl = `${SITE_URL}/zichronyonatan/print/${encodeURIComponent(essay.id)}`;
   const date = essay.date_label ?? formatEssayDate(new Date(essay.created_at));
