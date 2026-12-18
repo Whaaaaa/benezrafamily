@@ -64,7 +64,7 @@ export default async function ZichryonYonatanHome() {
             <ul className="zy-featured-list">
               {currentEssays.map((e) => (
                 <li key={e.slug}>
-                  <Link href={`/zichronyonatan/parsha/${currentSlug}#${e.slug}`}>
+                  <Link href={`/zichronyonatan/parsha/${currentSlug}?e=${encodeURIComponent(e.slug)}`}>
                     {e.title}
                   </Link>
                   {e.year ? <span> &middot; {e.year}</span> : null}
@@ -122,7 +122,7 @@ export default async function ZichryonYonatanHome() {
                       <ul className="zy-card-essays" aria-label={`Divrei Torah on ${p.parsha}`}>
                         {parshaEssays.map((e) => (
                           <li key={e.slug}>
-                            <Link href={`/zichronyonatan/parsha/${p.slug}#${e.slug}`}>{e.title}</Link>
+                            <Link href={`/zichronyonatan/parsha/${p.slug}?e=${encodeURIComponent(e.slug)}`}>{e.title}</Link>
                             <span>{[e.year, e.author].filter(Boolean).join(" · ")}</span>
                           </li>
                         ))}

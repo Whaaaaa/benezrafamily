@@ -93,7 +93,7 @@ export default function ArchiveSearch({ items, children }: { items: SearchItem[]
           <ul>
             {results.map((i) => (
               <li key={`${i.parshaSlug}/${i.slug}`}>
-                <Link href={`/zichronyonatan/parsha/${i.parshaSlug}#${i.slug}`}>{i.title}</Link>
+                <Link href={`/zichronyonatan/parsha/${i.parshaSlug}?e=${encodeURIComponent(i.slug)}`}>{i.title}</Link>
                 <span>{[i.parsha, i.author, i.year].filter(Boolean).join(" · ")}</span>
               </li>
             ))}
