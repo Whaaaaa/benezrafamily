@@ -406,7 +406,7 @@ export default function AdminPanel({ emailReady, next, subscribers, essays, log 
         <p className="zy-form-hint">
           {"Every email sent from the site. "}
           <strong>Scheduled</strong>
-          {" went out automatically on Friday at 3 PM; "}
+          {" went out automatically on Friday at 2 PM; "}
           <strong>Manual</strong>
           {" was sent with “Send to list now”. Times are Israel time."}
         </p>

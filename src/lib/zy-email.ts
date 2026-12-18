@@ -64,12 +64,17 @@ export function unsubscribeUrl(token: string) {
   return `${SITE_URL}/zichronyonatan/unsubscribe?token=${encodeURIComponent(token)}`;
 }
 
-export function buildEssayEmail(essay: ZyEssayRow, token: string) {
+// The weekly email is one message with every subscriber on CC, so replies
+// can go to the whole list. Unsubscribing goes through a page that emails
+// the person their own link, so nobody can remove someone else.
+export const UNSUBSCRIBE_PAGE = `${SITE_URL}/zichronyonatan/unsubscribe`;
+
+export function buildEssayEmail(essay: ZyEssayRow) {
   const parsha = parshaName(essay.parsha_slug);
   // Archive essays are picked by file name, uploads by id (see toEssay).
   const essaySlug = essay.id.startsWith("a~") ? essay.id.split("~").pop()! : essay.id;
   const essayUrl = `${SITE_URL}/zichronyonatan/parsha/${essay.parsha_slug}?e=${encodeURIComponent(essaySlug)}`;
-  const unsubUrl = unsubscribeUrl(token);
+  const unsubUrl = UNSUBSCRIBE_PAGE;
   const printUrl = `${SITE_URL}/zichronyonatan/print/${encodeURIComponent(essay.id)}`;
   const date = essay.date_label ?? formatEssayDate(new Date(essay.created_at));
   const meta = [date, essay.author].filter(Boolean).join(" · ");
@@ -112,7 +117,7 @@ export function buildEssayEmail(essay: ZyEssayRow, token: string) {
 
   <tr><td align="center" style="background:#1c2a44 url(${SITE_URL}/zichronyonatan-art/art-email.jpg) no-repeat center 60%;background-size:100% auto;border-top:3px solid #a3763f;padding:26px 28px;border-radius:0 0 6px 6px;">
     <div style="font-family:${serif};font-size:14px;line-height:1.6;color:#b7c3d8;">The learning on this site should be a merit for the neshama of Yonatan ben Avraham Avinu a&quot;h.</div>
-    <div style="font-family:${serif};font-size:12px;line-height:1.6;color:#8796ad;margin-top:14px;">You&rsquo;re receiving this because you&rsquo;re on the Zichron Yonatan mailing list.<br><a href="${unsubUrl}" style="color:#b7c3d8;">Unsubscribe</a></div>
+    <div style="font-family:${serif};font-size:12px;line-height:1.6;color:#8796ad;margin-top:14px;">Reply all to share your thoughts with everyone on the Zichron Yonatan mailing list.<br><a href="${unsubUrl}" style="color:#b7c3d8;">Unsubscribe</a></div>
   </td></tr>
 
 </table>
@@ -134,6 +139,7 @@ export function buildEssayEmail(essay: ZyEssayRow, token: string) {
     "",
     "The learning on this site should be a merit for the neshama of Yonatan ben Avraham Avinu a\"h.",
     "",
+    "Reply all to share your thoughts with everyone on the mailing list.",
     `Unsubscribe: ${unsubUrl}`,
   ].join("\n");
 
@@ -142,22 +148,21 @@ export function buildEssayEmail(essay: ZyEssayRow, token: string) {
     html,
     text,
     headers: {
-      "List-Unsubscribe": `<${SITE_URL}/api/zichronyonatan/unsubscribe?token=${encodeURIComponent(token)}>`,
-      "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
+      // Mail clients' own "unsubscribe" button opens the same page.
+      "List-Unsubscribe": `<${unsubUrl}>`,
     },
   };
 }
 
 export async function sendEssay(
   essay: ZyEssayRow,
-  recipients: Subscriber[]
+  recipients: Pick<Subscriber, "email" | "name">[]
 ): Promise<{ sent: number; failed: string[]; pdfError?: string }> {
   if (!emailConfigured()) throw new Error("Email is not configured (SMTP_USER / SMTP_PASS)");
+  if (recipients.length === 0) return { sent: 0, failed: [] };
   const t = transport();
-  let sent = 0;
-  const failed: string[] = [];
-  // The printer-friendly PDF is made once and attached to every message. If it
-  // can't be made, the email still goes out (it has the printer-friendly link).
+  // The printer-friendly PDF is attached. If it can't be made, the email
+  // still goes out (it has the printer-friendly link).
   let pdfError: string | undefined;
   let attachments: { filename: string; content: Buffer; contentType: string }[] = [];
   try {
@@ -167,28 +172,58 @@ export async function sendEssay(
     console.error("zy pdf failed; sending without attachment", err);
     pdfError = (err as Error).message;
   }
+  const all = recipients.map((r) => r.email);
   try {
-    // One message per subscriber so nobody sees the list and each gets a
-    // personal unsubscribe link.
-    for (const r of recipients) {
-      const msg = buildEssayEmail(essay, r.token);
-      try {
-        await t.sendMail({
-          from: fromAddress(),
-          to: r.name ? `"${r.name.replace(/"/g, "")}" <${r.email}>` : r.email,
-          ...msg,
-          attachments,
-        });
-        sent++;
-      } catch (err) {
-        console.error("zy email failed", r.email, err);
-        failed.push(r.email);
-      }
-    }
+    // One message: addressed to the site's own address with every subscriber
+    // on CC, so "Reply all" reaches the whole list.
+    const info = await t.sendMail({
+      from: fromAddress(),
+      to: fromAddress(),
+      cc: recipients.map((r) => (r.name ? { name: r.name.replace(/"/g, ""), address: r.email } : r.email)),
+      ...buildEssayEmail(essay),
+      attachments,
+    });
+    const rejected = ((info.rejected ?? []) as (string | { address: string })[]).map((a) =>
+      (typeof a === "string" ? a : a.address).toLowerCase()
+    );
+    const failed = all.filter((e) => rejected.includes(e.toLowerCase()));
+    return { sent: all.length - failed.length, failed, pdfError };
+  } catch (err) {
+    console.error("zy email failed", err);
+    return { sent: 0, failed: all, pdfError };
   } finally {
     t.close();
   }
-  return { sent, failed, pdfError };
+}
+
+/** Emails a subscriber their personal unsubscribe link (asked for on the unsubscribe page). */
+export async function sendUnsubscribeLink(email: string, token: string) {
+  if (!emailConfigured()) throw new Error("Email is not configured (SMTP_USER / SMTP_PASS)");
+  const url = unsubscribeUrl(token);
+  const serif = "Georgia, 'Times New Roman', serif";
+  const html = `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Unsubscribe</title></head>
+<body style="margin:0;padding:24px 12px;background:#faf5e8;font-family:${serif};color:#23304a;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#fffdf8;border:1px solid #e6dfcf;border-radius:6px;">
+<tr><td style="padding:28px 32px;font-size:16px;line-height:1.7;">
+<p style="margin:0 0 16px;">Someone asked to stop the weekly Zichron Yonatan email to ${esc(email)}.</p>
+<p style="margin:0 0 22px;"><a href="${url}" style="display:inline-block;padding:11px 24px;background:#1c2a44;color:#faf5e8;border-radius:4px;text-decoration:none;font-weight:bold;">Unsubscribe</a></p>
+<p style="margin:0;font-size:14px;color:#6c6252;">If that wasn&rsquo;t you, ignore this email and you&rsquo;ll stay on the list.</p>
+</td></tr></table></td></tr></table></body></html>`;
+  const text = [
+    `Someone asked to stop the weekly Zichron Yonatan email to ${email}.`,
+    "",
+    `Unsubscribe: ${url}`,
+    "",
+    "If that wasn't you, ignore this email and you'll stay on the list.",
+  ].join("\n");
+  const t = transport();
+  try {
+    await t.sendMail({ from: fromAddress(), to: email, subject: "Unsubscribe from Zichron Yonatan", html, text });
+  } finally {
+    t.close();
+  }
 }
 
 export type LogKind = "scheduled" | "manual" | "test" | "skipped" | "cancelled";
@@ -228,15 +263,15 @@ export async function sendEssayToList(
   return { sent, failed };
 }
 
-// ---- Schedule: Fridays at 3:00 PM Israel time ----
+// ---- Schedule: Fridays at 2:00 PM Israel time ----
 //
 // Vercel crons run in UTC and Israel switches between UTC+2 and UTC+3, so
-// vercel.json fires at both 12:00 and 13:00 UTC on Fridays. Whichever run
+// vercel.json fires at both 11:00 and 12:00 UTC on Fridays. Whichever run
 // lands in the send window (Israel time) sends; the log's send_date keeps
 // the other from sending again.
 
 const TZ = "Asia/Jerusalem";
-export const SEND_HOUR = 15; // 3 PM Israel
+export const SEND_HOUR = 14; // 2 PM Israel
 const SEND_WINDOW_END = SEND_HOUR + 2; // tolerate a late cron run
 
 export function israelParts(d: Date) {
@@ -278,7 +313,7 @@ async function scheduledRunDone(sendDate: string) {
 export function sendDateLabel(sendDate: string) {
   const d = new Date(`${sendDate}T12:00:00Z`);
   const day = d.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", timeZone: "UTC" });
-  return `${day} at 3:00 PM Israel time`;
+  return `${day} at 2:00 PM Israel time`;
 }
 
 /** The Friday (Israel date) of the next scheduled email that hasn't run yet. */

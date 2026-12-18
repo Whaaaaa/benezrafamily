@@ -12,8 +12,8 @@ import {
 
 export const maxDuration = 300;
 
-// Weekly mailing, Fridays at 3:00 PM Israel time. vercel.json calls this at
-// both 12:00 and 13:00 UTC (Israel is UTC+2 or +3 depending on DST); only the
+// Weekly mailing, Fridays at 2:00 PM Israel time. vercel.json calls this at
+// both 11:00 and 12:00 UTC (Israel is UTC+2 or +3 depending on DST); only the
 // run that falls in the Israel-time send window does anything, and the log
 // entry it writes stops the other run from sending again.
 async function run(req: Request) {
@@ -25,7 +25,7 @@ async function run(req: Request) {
 
   const now = new Date();
   if (!inSendWindow(now)) {
-    return Response.json({ ok: true, idle: "outside the Friday 3 PM Israel-time send window" });
+    return Response.json({ ok: true, idle: "outside the Friday 2 PM Israel-time send window" });
   }
 
   await initZyDb();

@@ -1,6 +1,7 @@
 import sql, { initZyDb } from "@/lib/db";
 import TopBar from "../TopBar";
 import UnsubscribeButton from "./UnsubscribeButton";
+import UnsubscribeRequest from "./UnsubscribeRequest";
 
 export const metadata = { title: "Unsubscribe | Zichron Yonatan" };
 
@@ -10,9 +11,12 @@ export default async function UnsubscribePage({
   searchParams: Promise<{ token?: string }>;
 }) {
   const { token = "" } = await searchParams;
-  await initZyDb();
-  const rows = (await sql`SELECT email FROM zy_subscribers WHERE token = ${token}`) as { email: string }[];
-  const email = rows[0]?.email;
+  let email: string | undefined;
+  if (token) {
+    await initZyDb();
+    const rows = (await sql`SELECT email FROM zy_subscribers WHERE token = ${token}`) as { email: string }[];
+    email = rows[0]?.email;
+  }
 
   return (
     <>
@@ -27,6 +31,8 @@ export default async function UnsubscribePage({
               </p>
               <UnsubscribeButton token={token} />
             </>
+          ) : !token ? (
+            <UnsubscribeRequest />
           ) : (
             <p>
               This address isn&apos;t on the mailing list (it may already have been
